@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <title>스무고개 게임</title>
 </head>
 <body>
@@ -21,10 +21,14 @@
 <hr>
 
 <!-- 입력 영역 -->
-<form>
-    <input type="text" placeholder="질문을 입력하세요" />
-    <button type="submit">질문하기</button>
+<form th:action="@{/game}" method="post">
+    <label for="question">질문 내용:</label>
+    <input type="text" id = "question" name="question" placeholder="질문을 입력하세요" />
+    <button type="submit">제출</button>
 </form>
+
+<!-- 출력 영역 -->
+<p th:text="|나의 질문 : ${question}|" />
 
 </body>
 </html>
